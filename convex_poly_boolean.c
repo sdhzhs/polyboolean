@@ -194,7 +194,7 @@ void PolyIntersect(real poly1[][3], real poly2[][3], real polyi[][3], int nps1, 
   int i, j, n, inext, iprev = 0, ninners, ninsecs, npoints, innerflag, insecflag;
   int innerflags[nps1], insecflags[nps1], ibinsecs[2*nps1];
   real tp, pa[3], pb[3], v0[3], v1[3], boundbox1[2][3], boundbox2[2][3];
-  real pinsecs[2*nps1][3], polygon[2*nps1+nps2][3];
+  real pinsecs[2*nps1][3], polygon[nps1+nps2][3];
 
   if (!poly1 || !poly2 || !polyi || !npsi)
   {
@@ -419,7 +419,7 @@ void PolyMerge(real poly1[][3], real poly2[][3], real polym[][3], int nps1, int 
   int i, j, n, inext, iprev = 0, ninners, ninsecs, npoints, innerflag, insecflag;
   int innerflags[nps1], insecflags[nps1], ibinsecs[2*nps1];
   real tp, sp, pa[3], pb[3], v0[3], v1[3], boundbox1[2][3], boundbox2[2][3];
-  real pinsecs[2*nps1][3], polygon[3*nps1+nps2][3];
+  real pinsecs[2*nps1][3], polygon[2*(nps1+nps2)][3];
   bool found;
 
   if (!poly1 || !poly2 || !polym || !npsm)
@@ -641,6 +641,17 @@ void PolyMerge(real poly1[][3], real poly2[][3], real polym[][3], int nps1, int 
         }
 
         OnPolyNodes(poly2, poly1[n], &innerflag, nps2);
+
+        iprev = (nps1+n-1)%nps1;
+        for(j=0; j<3; j++)
+        {
+          v0[j] = poly1[inext][j] - poly1[n][j];
+          v1[j] = poly1[iprev][j] - poly1[n][j];
+          pa[j] = poly2[(innerflag+1)%nps2][j] - poly2[innerflag][j];
+        }
+
+        bool isInsec = IsInSector(v0, v1, pa);
+        if(innerflags[iprev] == 0 && insecflags[iprev] == 0 && isInsec) innerflag = -1;
 
         for(j=0; j<3; j++)
         {

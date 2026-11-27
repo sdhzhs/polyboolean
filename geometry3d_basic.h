@@ -44,3 +44,4 @@ void InsertSort(int* in, int* id, int nps);
 void PolyBound(real poly[][3], real boundbox[2][3], int nps);
 bool IsAxisIntersect(real axis1[2], real axis2[2]);
 bool IsBBoxIntersect(real boundbox1[2][3], real boundbox2[2][3]);
+bool IsInSector(real v1[3], real v2[3], real v3[3]);

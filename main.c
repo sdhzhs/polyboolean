@@ -4,7 +4,7 @@
 int main (int argc, char *argv[])
 {
    int i, j, k, npoints;
-   real poly1[6][3], poly2[6][3], polyi[18][3];
+   real poly1[6][3], poly2[6][3], polyi[24][3];
 
    for(i=0; i<3; i++)
    {
@@ -1359,6 +1359,84 @@ int main (int argc, char *argv[])
    {
      printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
    }
+
+   printf("-----------------------------\n");
+
+   // Case 26: Two triangles sharing two vertices on the same edge (shared edge,
+   // poly2 apex lies exactly ON an edge interior of poly1).
+   // Exercises: vertex-on-edge path in Isinner/OnPolyNodes when THREE consecutive
+   // degenerate touches occur along one sweep (the shared edge + apex on edge).
+   printf("Case: 26 - Shared Edge With Apex on Opposite Edge\n");
+
+   poly1[0][0] = -2.0; poly1[0][1] = 0.0; poly1[0][2] = 0.0;
+   poly1[1][0] =  2.0; poly1[1][1] = 0.0; poly1[1][2] = 0.0;
+   poly1[2][0] =  0.0; poly1[2][1] = 2.0; poly1[2][2] = 0.0;
+
+   // poly2 shares the base edge of poly1 exactly, and its apex sits at the
+   // midpoint of poly1's right edge: (1.0, 1.0, 0.0).
+   poly2[0][0] = -2.0; poly2[0][1] = 0.0; poly2[0][2] = 0.0;
+   poly2[1][0] =  2.0; poly2[1][1] = 0.0; poly2[1][2] = 0.0;
+   poly2[2][0] =  1.0; poly2[2][1] = 1.0; poly2[2][2] = 0.0;
+
+   PolyIntersect(poly1, poly2, polyi, 3, 3, &npoints);
+   printf("Intersection (poly1, poly2) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+
+   PolyIntersect(poly2, poly1, polyi, 3, 3, &npoints);
+   printf("Intersection (poly2, poly1) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+
+   PolyMerge(poly1, poly2, polyi, 3, 3, &npoints);
+   printf("Merged polygon (poly1, poly2) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+
+   PolyMerge(poly2, poly1, polyi, 3, 3, &npoints);
+   printf("Merged polygon (poly2, poly1) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+
+   printf("-----------------------------\n");
+
+   // Case 27: Two polygons on a tilted 3D plane (not z=0).
+   // All vertices have distinct x, y, z with a non-axis-aligned normal.
+   // Both polys lie on the plane x + y + z = 3.
+   printf("Case: 27 - Two Polys on Tilted 3D Plane\n");
+
+   // Poly 1 on plane x+y+z=3, CCW when viewed from (1,1,1) direction.
+   poly1[0][0] = 3.0; poly1[0][1] = 0.0; poly1[0][2] = 0.0;
+   poly1[1][0] = 0.0; poly1[1][1] = 3.0; poly1[1][2] = 0.0;
+   poly1[2][0] = 0.0; poly1[2][1] = 0.0; poly1[2][2] = 3.0;
+
+   // Poly 2 on the same plane, overlapping poly1 partially.
+   poly2[0][0] = 1.5; poly2[0][1] = 1.5; poly2[0][2] = 0.0;
+   poly2[1][0] = 0.0; poly2[1][1] = 1.5; poly2[1][2] = 1.5;
+   poly2[2][0] = 0.0; poly2[2][1] = 0.0; poly2[2][2] = 3.0;
+   poly2[3][0] = 1.5; poly2[3][1] = 0.0; poly2[3][2] = 1.5;
+
+   PolyIntersect(poly1, poly2, polyi, 3, 4, &npoints);
+   printf("Intersection (poly1, poly2) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+
+   PolyIntersect(poly2, poly1, polyi, 4, 3, &npoints);
+   printf("Intersection (poly2, poly1) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+
+   PolyMerge(poly1, poly2, polyi, 3, 4, &npoints);
+   printf("Merged polygon (poly1, poly2) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+
+   PolyMerge(poly2, poly1, polyi, 4, 3, &npoints);
+   printf("Merged polygon (poly2, poly1) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+
+   printf("-----------------------------\n");
 
    return 0;
 }

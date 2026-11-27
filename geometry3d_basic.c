@@ -317,4 +317,27 @@ bool IsBBoxIntersect(real boundbox1[2][3], real boundbox2[2][3]) //check whether
   return IsInsec;
 }
 
+bool IsInSector(real v1[3], real v2[3], real v3[3]) //check whether vector v3 is in the planar sector formed by vector v1 and v2
+{
+  real tp, up, vp;
+  real v0[3], v4[3];
+
+  CrossProduct(v1, v2, v0);
+  tp = DotProduct(v0, v3, 3);
+  up = DotProduct(v0, v0, 3);
+  vp = DotProduct(v3, v3, 3);
+  if(up != 0.0 && vp != 0.0) tp /= sqrt(up * vp);
+  if(!FltEQ(tp, 0.0)) return false;
+
+  CrossProduct(v1, v3, v4);
+  tp = DotProduct(v0, v4, 3);
+  if(FltLT(tp, 0.0)) return false;
+
+  CrossProduct(v3, v2, v4);
+  tp = DotProduct(v0, v4, 3);
+  if(FltLT(tp, 0.0)) return false;
+
+  return true;
+}
+
 // -------------------------------------------------------------

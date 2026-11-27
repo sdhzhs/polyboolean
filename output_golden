@@ -2286,3 +2286,58 @@ Point: 1.500000e+00, -1.000000e+00, 0.000000e+00
 Point: 1.500000e+00, 1.500000e+00, 0.000000e+00
 Point: -1.500000e+00, 1.500000e+00, 0.000000e+00
 Point: -1.500000e+00, -1.000000e+00, 0.000000e+00
+-----------------------------
+Case: 26 - Shared Edge With Apex on Opposite Edge
+Points of inner and intersect: 2, 1
+Intersection (poly1, poly2) points: 3
+Point: -2.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 2.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 1.000000e+00, 0.000000e+00
+Points of inner and intersect: 2, 1
+Intersection (poly2, poly1) points: 3
+Point: -2.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 2.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 1.000000e+00, 0.000000e+00
+Points of inner and intersect: 2, 1
+Merged polygon (poly1, poly2) points: 4
+Point: 2.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 1.000000e+00, 0.000000e+00
+Point: 0.000000e+00, 2.000000e+00, 0.000000e+00
+Point: -2.000000e+00, 0.000000e+00, 0.000000e+00
+Points of inner and intersect: 2, 1
+Merged polygon (poly2, poly1) points: 4
+Point: 0.000000e+00, 2.000000e+00, 0.000000e+00
+Point: -2.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 2.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 1.000000e+00, 0.000000e+00
+-----------------------------
+Case: 27 - Two Polys on Tilted 3D Plane
+Points of inner and intersect: 1, 4
+Intersection (poly1, poly2) points: 4
+Point: 1.500000e+00, 1.500000e+00, 0.000000e+00
+Point: 0.000000e+00, 1.500000e+00, 1.500000e+00
+Point: 0.000000e+00, 0.000000e+00, 3.000000e+00
+Point: 1.500000e+00, 0.000000e+00, 1.500000e+00
+Points of inner and intersect: 1, 4
+Intersection (poly2, poly1) points: 4
+Point: 1.500000e+00, 1.500000e+00, 0.000000e+00
+Point: 0.000000e+00, 1.500000e+00, 1.500000e+00
+Point: 0.000000e+00, 0.000000e+00, 3.000000e+00
+Point: 1.500000e+00, 0.000000e+00, 1.500000e+00
+Points of inner and intersect: 1, 4
+Merged polygon (poly1, poly2) points: 6
+Point: 3.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 1.500000e+00, 1.500000e+00, 0.000000e+00
+Point: 0.000000e+00, 3.000000e+00, 0.000000e+00
+Point: 0.000000e+00, 1.500000e+00, 1.500000e+00
+Point: 0.000000e+00, 0.000000e+00, 3.000000e+00
+Point: 1.500000e+00, 0.000000e+00, 1.500000e+00
+Points of inner and intersect: 1, 4
+Merged polygon (poly2, poly1) points: 6
+Point: 1.500000e+00, 1.500000e+00, 0.000000e+00
+Point: 0.000000e+00, 3.000000e+00, 0.000000e+00
+Point: 0.000000e+00, 1.500000e+00, 1.500000e+00
+Point: 0.000000e+00, 0.000000e+00, 3.000000e+00
+Point: 1.500000e+00, 0.000000e+00, 1.500000e+00
+Point: 3.000000e+00, 0.000000e+00, 0.000000e+00
+-----------------------------
