@@ -653,16 +653,19 @@ void PolyMerge(real poly1[][3], real poly2[][3], real polym[][3], int nps1, int 
         bool isInsec = IsInSector(v0, v1, pa);
         if(innerflags[iprev] == 0 && insecflags[iprev] == 0 && isInsec) innerflag = -1;
 
-        for(j=0; j<3; j++)
+        if(innerflag >= 0)
         {
-          v0[j] = poly1[inext][j] - poly1[n][j];
-          v1[j] = poly2[innerflag][j] - poly2[(innerflag-1+nps2)%nps2][j];
-        }
+          for(j=0; j<3; j++)
+          {
+            v0[j] = poly1[inext][j] - poly1[n][j];
+            v1[j] = poly2[innerflag][j] - poly2[(innerflag-1+nps2)%nps2][j];
+          }
 
-        CrossProduct(v0,v1,pa);
-        tp = DotProduct(pa,pa,3);
-        sp = DotProduct(v0,v1,3);
-        if(FltEQ(tp, 0.0) && FltLT(sp, 0.0)) innerflag = (innerflag-1+nps2)%nps2;
+          CrossProduct(v0,v1,pa);
+          tp = sqrt(DotProduct(pa,pa,3));
+          sp = DotProduct(v0,v1,3);
+          if(FltEQ(tp, 0.0) && FltLT(sp, 0.0)) innerflag = (innerflag-1+nps2)%nps2;
+        }
 
         if(insecflag >= 0 && innerflag >= 0) PolySlice(insecflag, innerflag, &npoints, nps2, poly2, polygon, false, true);
       }
