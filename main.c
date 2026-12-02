@@ -1564,5 +1564,269 @@ int main (int argc, char *argv[])
      printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
    }
 
+   printf("-----------------------------\n");
+
+   //Case 31: Exterior partial collinear edge contact sharing the right-hand
+   //endpoint vertex (incoming edge of poly2 is collinear with outgoing edge of poly1)
+   printf("Case: 31 - Exterior Partial Collinear Edge Sharing End Vertex\n");
+
+   poly1[0][0] = 2.0; poly1[0][1] =  0.0; poly1[0][2] = 0.0;
+   poly1[1][0] = 1.0; poly1[1][1] =  0.0; poly1[1][2] = 0.0;
+   poly1[2][0] = 1.5; poly1[2][1] = -1.0; poly1[2][2] = 0.0;
+
+   poly2[0][0] = 0.0; poly2[0][1] = 0.0; poly2[0][2] = 0.0;
+   poly2[1][0] = 2.0; poly2[1][1] = 0.0; poly2[1][2] = 0.0;
+   poly2[2][0] = 2.0; poly2[2][1] = 2.0; poly2[2][2] = 0.0;
+   poly2[3][0] = 0.0; poly2[3][1] = 2.0; poly2[3][2] = 0.0;
+
+   PolyIntersect(poly1, poly2, polyi, 3, 4, &npoints);
+   printf("Intersection (poly1, poly2) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+   {
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+   }
+
+   PolyIntersect(poly2, poly1, polyi, 4, 3, &npoints);
+   printf("Intersection (poly2, poly1) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+   {
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+   }
+
+   PolyMerge(poly1, poly2, polyi, 3, 4, &npoints);
+   printf("Merged polygon (poly1, poly2) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+   {
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+   }
+
+   PolyMerge(poly2, poly1, polyi, 4, 3, &npoints);
+   printf("Merged polygon (poly2, poly1) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+   {
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+   }
+
+   printf("-----------------------------\n");
+
+   //Case 32: Edge of poly1 passes through two non-adjacent vertices of poly2
+   //(exercises l == MAX_INTERSECTIONS == 4 deduplication in BuildBooleanTopo)
+   printf("Case: 32 - Edge Passing Through Two Vertices (Diagonal Hit)\n");
+
+   poly1[0][0] = -1.0; poly1[0][1] = -1.0; poly1[0][2] = 0.0;
+   poly1[1][0] =  3.0; poly1[1][1] =  3.0; poly1[1][2] = 0.0;
+   poly1[2][0] =  0.0; poly1[2][1] =  3.0; poly1[2][2] = 0.0;
+
+   poly2[0][0] =  0.0; poly2[0][1] = 0.0; poly2[0][2] = 0.0;
+   poly2[1][0] =  2.0; poly2[1][1] = 0.0; poly2[1][2] = 0.0;
+   poly2[2][0] =  3.0; poly2[2][1] = 1.0; poly2[2][2] = 0.0;
+   poly2[3][0] =  2.0; poly2[3][1] = 2.0; poly2[3][2] = 0.0;
+   poly2[4][0] =  0.0; poly2[4][1] = 2.0; poly2[4][2] = 0.0;
+   poly2[5][0] = -1.0; poly2[5][1] = 1.0; poly2[5][2] = 0.0;
+
+   PolyIntersect(poly1, poly2, polyi, 3, 6, &npoints);
+   printf("Intersection (poly1, poly2) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+   {
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+   }
+
+   PolyIntersect(poly2, poly1, polyi, 6, 3, &npoints);
+   printf("Intersection (poly2, poly1) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+   {
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+   }
+
+   PolyMerge(poly1, poly2, polyi, 3, 6, &npoints);
+   printf("Merged polygon (poly1, poly2) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+   {
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+   }
+
+   PolyMerge(poly2, poly1, polyi, 6, 3, &npoints);
+   printf("Merged polygon (poly2, poly1) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+   {
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+   }
+
+   printf("-----------------------------\n");
+
+   //Case 33: Alternating inside/outside vertices (innerflags = {1, 0, 1, 0})
+   //(two disjoint boundary arcs enter and exit poly2)
+   printf("Case: 33 - Alternating Inside-Outside Vertices\n");
+
+   poly1[0][0] =  2.0; poly1[0][1] = 0.5; poly1[0][2] = 0.0;
+   poly1[1][0] =  4.5; poly1[1][1] = 2.0; poly1[1][2] = 0.0;
+   poly1[2][0] =  2.0; poly1[2][1] = 3.5; poly1[2][2] = 0.0;
+   poly1[3][0] = -0.5; poly1[3][1] = 2.0; poly1[3][2] = 0.0;
+
+   poly2[0][0] = 0.0; poly2[0][1] = 0.0; poly2[0][2] = 0.0;
+   poly2[1][0] = 4.0; poly2[1][1] = 0.0; poly2[1][2] = 0.0;
+   poly2[2][0] = 4.0; poly2[2][1] = 4.0; poly2[2][2] = 0.0;
+   poly2[3][0] = 0.0; poly2[3][1] = 4.0; poly2[3][2] = 0.0;
+
+   PolyIntersect(poly1, poly2, polyi, 4, 4, &npoints);
+   printf("Intersection (poly1, poly2) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+   {
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+   }
+
+   PolyIntersect(poly2, poly1, polyi, 4, 4, &npoints);
+   printf("Intersection (poly2, poly1) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+   {
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+   }
+
+   PolyMerge(poly1, poly2, polyi, 4, 4, &npoints);
+   printf("Merged polygon (poly1, poly2) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+   {
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+   }
+
+   PolyMerge(poly2, poly1, polyi, 4, 4, &npoints);
+   printf("Merged polygon (poly2, poly1) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+   {
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+   }
+
+   printf("-----------------------------\n");
+
+   //Case 34: Two quads sharing two non-adjacent (diagonal) vertices
+   //(each polygon has one vertex outside the other on opposite sides)
+   printf("Case: 34 - Sharing Two Non-Adjacent (Diagonal) Vertices\n");
+
+   poly1[0][0] = 0.0; poly1[0][1] =  0.0; poly1[0][2] = 0.0;
+   poly1[1][0] = 3.0; poly1[1][1] = -1.0; poly1[1][2] = 0.0;
+   poly1[2][0] = 2.0; poly1[2][1] =  2.0; poly1[2][2] = 0.0;
+   poly1[3][0] = 0.5; poly1[3][1] =  1.5; poly1[3][2] = 0.0;
+
+   poly2[0][0] = 0.0; poly2[0][1] = 0.0; poly2[0][2] = 0.0;
+   poly2[1][0] = 2.0; poly2[1][1] = 0.0; poly2[1][2] = 0.0;
+   poly2[2][0] = 2.0; poly2[2][1] = 2.0; poly2[2][2] = 0.0;
+   poly2[3][0] = 0.0; poly2[3][1] = 2.0; poly2[3][2] = 0.0;
+
+   PolyIntersect(poly1, poly2, polyi, 4, 4, &npoints);
+   printf("Intersection (poly1, poly2) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+   {
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+   }
+
+   PolyIntersect(poly2, poly1, polyi, 4, 4, &npoints);
+   printf("Intersection (poly2, poly1) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+   {
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+   }
+
+   PolyMerge(poly1, poly2, polyi, 4, 4, &npoints);
+   printf("Merged polygon (poly1, poly2) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+   {
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+   }
+
+   PolyMerge(poly2, poly1, polyi, 4, 4, &npoints);
+   printf("Merged polygon (poly2, poly1) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+   {
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+   }
+
+   printf("-----------------------------\n");
+
+   //Case 35: Inner polygon completely inside outer with one full edge strictly
+   //inside an edge of outer polygon (0 shared vertices, 2 edge-interior vertices)
+   printf("Case: 35 - Inner Polygon With Full Sub-Edge on Outer Edge\n");
+
+   poly1[0][0] = -1.0; poly1[0][1] = 0.0; poly1[0][2] = 0.0;
+   poly1[1][0] =  1.0; poly1[1][1] = 0.0; poly1[1][2] = 0.0;
+   poly1[2][0] =  0.0; poly1[2][1] = 2.0; poly1[2][2] = 0.0;
+
+   poly2[0][0] = -2.0; poly2[0][1] = 0.0; poly2[0][2] = 0.0;
+   poly2[1][0] =  2.0; poly2[1][1] = 0.0; poly2[1][2] = 0.0;
+   poly2[2][0] =  2.0; poly2[2][1] = 3.0; poly2[2][2] = 0.0;
+   poly2[3][0] = -2.0; poly2[3][1] = 3.0; poly2[3][2] = 0.0;
+
+   PolyIntersect(poly1, poly2, polyi, 3, 4, &npoints);
+   printf("Intersection (poly1, poly2) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+   {
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+   }
+
+   PolyIntersect(poly2, poly1, polyi, 4, 3, &npoints);
+   printf("Intersection (poly2, poly1) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+   {
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+   }
+
+   PolyMerge(poly1, poly2, polyi, 3, 4, &npoints);
+   printf("Merged polygon (poly1, poly2) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+   {
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+   }
+
+   PolyMerge(poly2, poly1, polyi, 4, 3, &npoints);
+   printf("Merged polygon (poly2, poly1) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+   {
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+   }
+
+   printf("-----------------------------\n");
+
+   //Case 36: Edge-interior vertex acting as entry pivot from outside
+   //(poly1[0] lies on poly2 edge interior, preceded by outside vertex and
+   //followed by inside vertex -> exercises (0,0) insecflags==1 before (0,1))
+   printf("Case: 36 - Edge-Interior Vertex as Outside-to-Inside Pivot\n");
+
+   poly1[0][0] =  1.0; poly1[0][1] =  0.0; poly1[0][2] = 0.0;
+   poly1[1][0] =  1.0; poly1[1][1] =  1.0; poly1[1][2] = 0.0;
+   poly1[2][0] = -1.0; poly1[2][1] =  1.0; poly1[2][2] = 0.0;
+   poly1[3][0] =  0.0; poly1[3][1] = -1.0; poly1[3][2] = 0.0;
+
+   poly2[0][0] = 0.0; poly2[0][1] = 0.0; poly2[0][2] = 0.0;
+   poly2[1][0] = 2.0; poly2[1][1] = 0.0; poly2[1][2] = 0.0;
+   poly2[2][0] = 2.0; poly2[2][1] = 2.0; poly2[2][2] = 0.0;
+   poly2[3][0] = 0.0; poly2[3][1] = 2.0; poly2[3][2] = 0.0;
+
+   PolyIntersect(poly1, poly2, polyi, 4, 4, &npoints);
+   printf("Intersection (poly1, poly2) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+   {
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+   }
+
+   PolyIntersect(poly2, poly1, polyi, 4, 4, &npoints);
+   printf("Intersection (poly2, poly1) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+   {
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+   }
+
+   PolyMerge(poly1, poly2, polyi, 4, 4, &npoints);
+   printf("Merged polygon (poly1, poly2) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+   {
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+   }
+
+   PolyMerge(poly2, poly1, polyi, 4, 4, &npoints);
+   printf("Merged polygon (poly2, poly1) points: %d\n", npoints);
+   for(i=0; i<npoints; i++)
+   {
+     printf("Point: %le, %le, %le\n", polyi[i][0], polyi[i][1], polyi[i][2]);
+   }
+
    return 0;
 }
