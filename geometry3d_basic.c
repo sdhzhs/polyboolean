@@ -322,12 +322,19 @@ bool IsInSector(real v1[3], real v2[3], real v3[3]) //check whether vector v3 is
   real tp, up, vp;
   real v0[3], v4[3];
 
+  tp = sqrt(DotProduct(v1, v1, 3));
+  up = sqrt(DotProduct(v2, v2, 3));
+  vp = sqrt(DotProduct(v3, v3, 3));
+
+  /* degenerate input: any vector has zero length */
+  if(FltEQ(tp, 0.0) || FltEQ(up, 0.0) || FltEQ(vp, 0.0))
+    return false;
+
   CrossProduct(v1, v2, v0);
   tp = DotProduct(v0, v3, 3);
-  up = DotProduct(v0, v0, 3);
-  vp = DotProduct(v3, v3, 3);
-  if(up != 0.0 && vp != 0.0) tp /= sqrt(up * vp);
-  if(!FltEQ(tp, 0.0)) return false;
+  up = sqrt(DotProduct(v0, v0, 3));
+  if(up != 0.0 && vp != 0.0) tp /= up * vp;
+  if(!FltEQ(tp, 0.0) || up < TOLERANCE*TOLERANCE) return false;
 
   CrossProduct(v1, v3, v4);
   tp = DotProduct(v0, v4, 3);

@@ -287,10 +287,13 @@ void PolyIntersect(real poly1[][3], real poly2[][3], real polyi[][3], int nps1, 
           {
             for(j=0; j<3; j++)
             {
-              v0[j] = poly1[inext][j] - poly1[n][j];
-              v1[j] = pinsecs[2*n][j] - poly2[ibinsecs[2*n]][j];
+              v0[j] = pinsecs[2*n][j] - poly2[ibinsecs[2*n]][j];
+              v1[j] = poly2[(ibinsecs[2*n+1]+1)%nps2][j] - pinsecs[2*n][j];
+              pa[j] = poly1[inext][j] - poly1[n][j];
             }
-            if(FltGT(DotProduct(v0,v1,3),0.0)) PolySlice(ibinsecs[2*n+1], ibinsecs[2*n], &npoints, nps2, poly2, polygon, false, false);
+
+            bool isInsec = IsInSector(v0, v1, pa);
+            if(isInsec) PolySlice(ibinsecs[2*n+1], ibinsecs[2*n], &npoints, nps2, poly2, polygon, false, false);
           }
         }
       }
@@ -354,6 +357,20 @@ void PolyIntersect(real poly1[][3], real poly2[][3], real polyi[][3], int nps1, 
         }
 
         OnPolyNodes(poly2, poly1[inext], &innerflag, nps2);
+
+        iprev = (inext+1)%nps1;
+        if(innerflags[iprev] == 0 && insecflags[inext] == 0)
+        {          
+          for(j=0; j<3; j++)
+          {
+            v0[j] = poly1[iprev][j] - poly1[inext][j];
+            v1[j] = poly1[n][j] - poly1[inext][j];
+            pa[j] = poly2[(innerflag-1+nps2)%nps2][j] - poly2[innerflag][j];
+          }
+    
+          bool isInsec = IsInSector(v0, v1, pa);
+          if(isInsec) innerflag = (innerflag-1+nps2)%nps2;
+        }
 
         if(insecflag >= 0 && innerflag >= 0) PolySlice(insecflag, innerflag, &npoints, nps2, poly2, polygon, false, false);
       }
@@ -548,14 +565,17 @@ void PolyMerge(real poly1[][3], real poly2[][3], real polym[][3], int nps1, int 
         {
           PolySlice(ibinsecs[2*n], ibinsecs[2*n+1], &npoints, nps2, poly2, polygon, false, false);
         }
-        else if(ninners == 0 && ninsecs == 2)
+        else
         {
           for(j=0; j<3; j++)
           {
-            v0[j] = poly1[inext][j] - poly1[n][j];
-            v1[j] = pinsecs[2*n][j] - poly2[ibinsecs[2*n]][j];
+            v0[j] = poly2[ibinsecs[2*n]][j] - pinsecs[2*n][j];
+            v1[j] = pinsecs[2*n][j] - poly2[(ibinsecs[2*n+1]+1)%nps2][j];
+            pa[j] = poly1[inext][j] - poly1[n][j];
           }
-          if(FltLT(DotProduct(v0,v1,3),0.0)) PolySlice(ibinsecs[2*n+1], ibinsecs[2*n], &npoints, nps2, poly2, polygon, false, false);
+
+          bool isInsec = IsInSector(v0, v1, pa);
+          if(isInsec) PolySlice(ibinsecs[2*n+1], ibinsecs[2*n], &npoints, nps2, poly2, polygon, false, false);
         }
 
         for(j=0; j<3; j++)
@@ -589,11 +609,24 @@ void PolyMerge(real poly1[][3], real poly2[][3], real polym[][3], int nps1, int 
       else
       {
         OnPolyNodes(poly2, poly1[inext], &insecflag, nps2);
+
         for(j=0; j<3; j++)
         {
-          polygon[npoints][j] = poly1[inext][j];
+          v0[j] = poly1[inext][j] - poly1[n][j];
+          v1[j] = poly2[(insecflag+1)%nps2][j] - poly2[insecflag][j];
         }
-        npoints++;
+
+        CrossProduct(v0,v1,pa);
+        tp = sqrt(DotProduct(pa,pa,3));
+        sp = DotProduct(v0,v1,3);
+        if(!FltEQ(tp, 0.0) || FltGE(sp, 0.0))
+        {
+          for(j=0; j<3; j++)
+          {
+            polygon[npoints][j] = poly1[inext][j];
+          }
+          npoints++;
+        }
       }
     }
     else if(innerflags[n] == 1 && innerflags[inext] == 0)
@@ -643,15 +676,20 @@ void PolyMerge(real poly1[][3], real poly2[][3], real polym[][3], int nps1, int 
         OnPolyNodes(poly2, poly1[n], &innerflag, nps2);
 
         iprev = (nps1+n-1)%nps1;
-        for(j=0; j<3; j++)
-        {
-          v0[j] = poly1[inext][j] - poly1[n][j];
-          v1[j] = poly1[iprev][j] - poly1[n][j];
-          pa[j] = poly2[(innerflag+1)%nps2][j] - poly2[innerflag][j];
+        if(innerflags[iprev] == 0 && insecflags[iprev] == 0)
+        {          
+          for(j=0; j<3; j++)
+          {
+            v0[j] = poly1[inext][j] - poly1[n][j];
+            v1[j] = poly1[iprev][j] - poly1[n][j];
+            pa[j] = poly2[(innerflag+1)%nps2][j] - poly2[innerflag][j];
+            pb[j] = poly2[(innerflag-1+nps2)%nps2][j] - poly2[innerflag][j];
+          }
+  
+          bool isInsec = IsInSector(v0, v1, pa);
+          isInsec = isInsec && IsInSector(v0, v1, pb);
+          if(isInsec) innerflag = -1;
         }
-
-        bool isInsec = IsInSector(v0, v1, pa);
-        if(innerflags[iprev] == 0 && insecflags[iprev] == 0 && isInsec) innerflag = -1;
 
         if(innerflag >= 0)
         {

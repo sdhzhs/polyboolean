@@ -2341,3 +2341,76 @@ Point: 0.000000e+00, 0.000000e+00, 3.000000e+00
 Point: 1.500000e+00, 0.000000e+00, 1.500000e+00
 Point: 3.000000e+00, 0.000000e+00, 0.000000e+00
 -----------------------------
+Case: 28 - Inner Polygon Inside Outer Sharing Single Vertex
+Points of inner and intersect: 1, 0
+Intersection (poly1, poly2) points: 3
+Point: -1.000000e+00, 1.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 1.000000e+00, 0.000000e+00
+Point: 0.000000e+00, 3.000000e+00, 0.000000e+00
+Points of inner and intersect: 3, 0
+Intersection (poly2, poly1) points: 3
+Point: 0.000000e+00, 3.000000e+00, 0.000000e+00
+Point: -1.000000e+00, 1.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 1.000000e+00, 0.000000e+00
+Points of inner and intersect: 1, 0
+Merged polygon (poly1, poly2) points: 3
+Point: -2.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 2.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 0.000000e+00, 3.000000e+00, 0.000000e+00
+Points of inner and intersect: 3, 0
+Merged polygon (poly2, poly1) points: 3
+Point: -2.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 2.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 0.000000e+00, 3.000000e+00, 0.000000e+00
+-----------------------------
+Case: 29 - Exterior Partial Collinear Edge Sharing One Vertex
+Points of inner and intersect: 1, 1
+Intersection (poly1, poly2) points: 2
+Point: 0.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 0.000000e+00, 0.000000e+00
+Points of inner and intersect: 1, 1
+Intersection (poly2, poly1) points: 2
+Point: 0.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 0.000000e+00, 0.000000e+00
+Points of inner and intersect: 1, 1
+Merged polygon (poly1, poly2) points: 6
+Point: 2.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 2.000000e+00, 2.000000e+00, 0.000000e+00
+Point: 0.000000e+00, 2.000000e+00, 0.000000e+00
+Point: 0.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 5.000000e-01, -1.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 0.000000e+00, 0.000000e+00
+Points of inner and intersect: 1, 1
+Merged polygon (poly2, poly1) points: 6
+Point: 5.000000e-01, -1.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 2.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 2.000000e+00, 2.000000e+00, 0.000000e+00
+Point: 0.000000e+00, 2.000000e+00, 0.000000e+00
+Point: 0.000000e+00, 0.000000e+00, 0.000000e+00
+-----------------------------
+Case: 30 - Exterior Vertex-on-Edge Tangent Touch (Acute Angle)
+Points of inner and intersect: 0, 2
+Intersection (poly1, poly2) points: 1
+Point: 0.000000e+00, 0.000000e+00, 0.000000e+00
+Points of inner and intersect: 0, 2
+Intersection (poly2, poly1) points: 1
+Point: 0.000000e+00, 0.000000e+00, 0.000000e+00
+Points of inner and intersect: 0, 2
+Merged polygon (poly1, poly2) points: 7
+Point: 2.000000e+00, 1.000000e+00, 0.000000e+00
+Point: 0.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 3.000000e+00, 0.000000e+00
+Point: -1.000000e+00, 3.000000e+00, 0.000000e+00
+Point: 0.000000e+00, 0.000000e+00, 0.000000e+00
+Point: -2.000000e+00, -1.000000e+00, 0.000000e+00
+Point: 1.000000e+00, -2.000000e+00, 0.000000e+00
+Points of inner and intersect: 0, 2
+Merged polygon (poly2, poly1) points: 7
+Point: -2.000000e+00, -1.000000e+00, 0.000000e+00
+Point: 1.000000e+00, -2.000000e+00, 0.000000e+00
+Point: 2.000000e+00, 1.000000e+00, 0.000000e+00
+Point: 0.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 3.000000e+00, 0.000000e+00
+Point: -1.000000e+00, 3.000000e+00, 0.000000e+00
+Point: 0.000000e+00, 0.000000e+00, 0.000000e+00
