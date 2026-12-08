@@ -296,12 +296,7 @@ void PolyIntersect(real poly1[][3], real poly2[][3], real polyi[][3], int nps1, 
             if(isInsec) PolySlice(ibinsecs[2*n+1], ibinsecs[2*n], &npoints, nps2, poly2, polygon, false, false);
           }
         }
-      }
-
-      if(insecflags[n] == 2) insecflag = ibinsecs[2*n+1];
-
-      if(insecflags[n] == 2 || (insecflags[n] == 1 && ((ninners == 0 && ninsecs == 2) || ninsecs == 1)))
-      {
+        insecflag = ibinsecs[2*n+1];
         for(i=0; i<insecflags[n]; i++)
         {
           for(j=0; j<3; j++)
@@ -324,7 +319,7 @@ void PolyIntersect(real poly1[][3], real poly2[][3], real polyi[][3], int nps1, 
         if(FltEQ(tp, 0.0) || FltEQ(sp, 0.0))
         {
           if(insecflag == -1)
-          {
+          { 
             for(i=1; i<nps1; i++)
             {
               iprev = (nps1+n-i)%nps1;
@@ -342,6 +337,20 @@ void PolyIntersect(real poly1[][3], real poly2[][3], real polyi[][3], int nps1, 
           }
   
           if(insecflag >= 0) PolySlice(insecflag, ibinsecs[2*n], &npoints, nps2, poly2, polygon, false, false);
+        }
+
+        for(j=0; j<3; j++)
+        {
+          v1[j] = pinsecs[2*n][j] - poly2[ibinsecs[2*n]][j];
+        }
+        sp = sqrt(DotProduct(v1,v1,3));
+        if(FltEQ(sp, 0.0) || (ninners == 0 && ninsecs == 2) || ninsecs == 1)
+        {
+          for(j=0; j<3; j++)
+          {
+            polygon[npoints][j] = pinsecs[2*n][j];
+          }
+          npoints++;
         }
       }
     }
