@@ -256,12 +256,12 @@ void PolyIntersect(real poly1[][3], real poly2[][3], real polyi[][3], int nps1, 
           for(i=1; i<nps1; i++)
           {
             iprev = (nps1+n-i)%nps1;
-            if(insecflags[iprev] == 2 || (insecflags[iprev] == 1 && innerflags[iprev] == 1 && innerflags[(iprev+1)%nps1] == 0))
+            if(insecflags[iprev] > 0)
             {
               insecflag = ibinsecs[2*iprev+1];
               break;
             }
-            else if(insecflags[iprev] == 0 && innerflags[iprev] == 1 && innerflags[(iprev+1)%nps1] == 0)
+            else if(innerflags[iprev] == 1 && innerflags[(iprev+1)%nps1] == 0)
             {
               OnPolyNodes(poly2, poly1[iprev], &insecflag, nps2);
               break;
@@ -311,24 +311,56 @@ void PolyIntersect(real poly1[][3], real poly2[][3], real polyi[][3], int nps1, 
       {
         for(j=0; j<3; j++)
         {
-          v0[j] = pinsecs[2*n][j] - poly1[inext][j];
+          v0[j] = pinsecs[2*n][j] - poly2[ibinsecs[2*n]][j];
           v1[j] = pinsecs[2*n][j] - poly2[(ibinsecs[2*n]+1)%nps2][j];
         }
         tp = sqrt(DotProduct(v0,v0,3));
         sp = sqrt(DotProduct(v1,v1,3));
-        if(FltEQ(tp, 0.0) || FltEQ(sp, 0.0))
+        if(FltEQ(tp, 0.0))
+        {
+          iprev = (nps2+ibinsecs[2*n]-1)%nps2;
+          for(j=0; j<3; j++)
+          {
+            v0[j] = poly1[inext][j] - poly1[n][j];
+            v1[j] = poly2[ibinsecs[2*n]][j] - poly2[iprev][j];
+          }
+
+          sp = -DotProduct(v0,v1,3);
+        }
+        else if(FltEQ(sp, 0.0))
+        {
+          innext = (ibinsecs[2*n]+2)%nps2;
+          for(j=0; j<3; j++)
+          {
+            v0[j] = poly1[inext][j] - poly1[n][j];
+            v1[j] = poly2[innext][j] - poly2[(ibinsecs[2*n]+1)%nps2][j];
+          }
+
+          sp = DotProduct(v0,v1,3);
+        }
+        else
+        {
+          sp = 0.0;
+        }
+
+        for(j=0; j<3; j++)
+        {
+          v0[j] = pinsecs[2*n][j] - poly1[inext][j];
+        }
+        tp = sqrt(DotProduct(v0,v0,3));
+        if(FltEQ(tp, 0.0) || FltGT(sp, 0.0))
         {
           if(insecflag == -1)
           { 
             for(i=1; i<nps1; i++)
             {
               iprev = (nps1+n-i)%nps1;
-              if(insecflags[iprev] == 2 || (insecflags[iprev] == 1 && innerflags[iprev] == 1 && innerflags[(iprev+1)%nps1] == 0))
+              if(insecflags[iprev] > 0)
               {
                 insecflag = ibinsecs[2*iprev+1];
                 break;
               }
-              else if(insecflags[iprev] == 0 && innerflags[iprev] == 1 && innerflags[(iprev+1)%nps1] == 0)
+              else if(innerflags[iprev] == 1 && innerflags[(iprev+1)%nps1] == 0)
               {
                 OnPolyNodes(poly2, poly1[iprev], &insecflag, nps2);
                 break;
@@ -337,6 +369,7 @@ void PolyIntersect(real poly1[][3], real poly2[][3], real polyi[][3], int nps1, 
           }
   
           if(insecflag >= 0) PolySlice(insecflag, ibinsecs[2*n], &npoints, nps2, poly2, polygon, false, false);
+          insecflag = ibinsecs[2*n];
         }
 
         for(j=0; j<3; j++)

@@ -501,8 +501,8 @@ Intersected polygon: 0.000000e+00, 0.000000e+00, 0.000000e+00
 Intersected polygon: -1.000000e+00, 0.000000e+00, 0.000000e+00
 Points of inner and intersect: 0, 2
 Points of intersected polygon: 2
-Intersected polygon: 0.000000e+00, 0.000000e+00, 0.000000e+00
 Intersected polygon: -1.000000e+00, 0.000000e+00, 0.000000e+00
+Intersected polygon: 0.000000e+00, 0.000000e+00, 0.000000e+00
 Points of inner and intersect: 0, 2
 Points of merged polygon: 6
 Merged polygon: -2.000000e+00, 0.000000e+00, 0.000000e+00
@@ -996,9 +996,9 @@ Intersected polygon: 0.000000e+00, 1.000000e+00, 0.000000e+00
 Intersected polygon: -5.000000e-01, 5.000000e-01, 0.000000e+00
 Points of inner and intersect: 0, 4
 Points of intersected polygon: 3
-Intersected polygon: 0.000000e+00, 1.000000e+00, 0.000000e+00
 Intersected polygon: -5.000000e-01, 5.000000e-01, 0.000000e+00
 Intersected polygon: 5.000000e-01, 5.000000e-01, 0.000000e+00
+Intersected polygon: 0.000000e+00, 1.000000e+00, 0.000000e+00
 Points of inner and intersect: 1, 4
 Points of merged polygon: 5
 Merged polygon: -1.000000e+00, 0.000000e+00, 0.000000e+00
@@ -2742,3 +2742,169 @@ Point: 2.500000e+00, 0.000000e+00, 1.500000e+00
 Point: 4.000000e+00, 0.000000e+00, 0.000000e+00
 Point: 0.000000e+00, 4.000000e+00, 0.000000e+00
 Point: 0.000000e+00, 2.333333e+00, 1.666667e+00
+-----------------------------
+Case: 41 - Stale insecflag After (0->0, insec=1, sp==0) Before (0->0, insec=2)
+Points of inner and intersect: 2, 4
+Intersection (poly1, poly2) points: 5
+Point: 1.000000e+00, 1.000000e+00, 0.000000e+00
+Point: 2.000000e+00, 1.000000e+00, 0.000000e+00
+Point: 3.000000e+00, 2.000000e+00, 0.000000e+00
+Point: 3.000000e+00, 3.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 3.000000e+00, 0.000000e+00
+Points of inner and intersect: 0, 4
+Intersection (poly2, poly1) points: 5
+Point: 1.000000e+00, 3.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 1.000000e+00, 0.000000e+00
+Point: 2.000000e+00, 1.000000e+00, 0.000000e+00
+Point: 3.000000e+00, 2.000000e+00, 0.000000e+00
+Point: 3.000000e+00, 3.000000e+00, 0.000000e+00
+Points of inner and intersect: 2, 4
+Merged polygon (poly1, poly2) points: 9
+Point: 0.000000e+00, 3.000000e+00, 0.000000e+00
+Point: 0.000000e+00, 1.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 2.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 3.000000e+00, 1.000000e+00, 0.000000e+00
+Point: 3.000000e+00, 2.000000e+00, 0.000000e+00
+Point: 3.000000e+00, 4.000000e+00, 0.000000e+00
+Point: 2.000000e+00, 4.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 3.000000e+00, 0.000000e+00
+Points of inner and intersect: 0, 4
+Merged polygon (poly2, poly1) points: 9
+Point: 0.000000e+00, 1.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 2.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 3.000000e+00, 1.000000e+00, 0.000000e+00
+Point: 3.000000e+00, 3.000000e+00, 0.000000e+00
+Point: 3.000000e+00, 4.000000e+00, 0.000000e+00
+Point: 2.000000e+00, 4.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 3.000000e+00, 0.000000e+00
+Point: 0.000000e+00, 3.000000e+00, 0.000000e+00
+-----------------------------
+Case: 42 - Wrap-Around (0->0, insec=2) Followed by (0->0, insec=1, tp==0)
+Points of inner and intersect: 0, 3
+Intersection (poly1, poly2) points: 4
+Point: 1.000000e+00, 1.000000e+00, 0.000000e+00
+Point: 1.333333e+00, 6.666667e-01, 0.000000e+00
+Point: 2.000000e+00, 2.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 2.000000e+00, 0.000000e+00
+Points of inner and intersect: 2, 3
+Intersection (poly2, poly1) points: 4
+Point: 1.333333e+00, 6.666667e-01, 0.000000e+00
+Point: 2.000000e+00, 2.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 2.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 1.000000e+00, 0.000000e+00
+Points of inner and intersect: 0, 3
+Merged polygon (poly1, poly2) points: 7
+Point: 1.000000e+00, 1.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 1.333333e+00, 6.666667e-01, 0.000000e+00
+Point: 2.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 3.000000e+00, 4.000000e+00, 0.000000e+00
+Point: 0.000000e+00, 4.000000e+00, 0.000000e+00
+Point: 0.000000e+00, 3.000000e+00, 0.000000e+00
+Points of inner and intersect: 2, 3
+Merged polygon (poly2, poly1) points: 7
+Point: 1.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 1.333333e+00, 6.666667e-01, 0.000000e+00
+Point: 2.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 3.000000e+00, 4.000000e+00, 0.000000e+00
+Point: 0.000000e+00, 4.000000e+00, 0.000000e+00
+Point: 0.000000e+00, 3.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 1.000000e+00, 0.000000e+00
+-----------------------------
+Case: 43 - Wrap-Around (0->0, insec=2) Followed by (0->0, insec=1, sp==0)
+Points of inner and intersect: 3, 3
+Intersection (poly1, poly2) points: 6
+Point: 1.000000e+00, 1.000000e+00, 0.000000e+00
+Point: 2.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 3.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 3.500000e+00, 5.000000e-01, 0.000000e+00
+Point: 3.000000e+00, 1.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 2.000000e+00, 0.000000e+00
+Points of inner and intersect: 0, 3
+Intersection (poly2, poly1) points: 6
+Point: 2.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 3.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 3.500000e+00, 5.000000e-01, 0.000000e+00
+Point: 3.000000e+00, 1.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 2.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 1.000000e+00, 0.000000e+00
+Points of inner and intersect: 3, 3
+Merged polygon (poly1, poly2) points: 6
+Point: 4.000000e+00, 1.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 3.000000e+00, 0.000000e+00
+Point: 0.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 2.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 4.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 3.500000e+00, 5.000000e-01, 0.000000e+00
+Points of inner and intersect: 0, 3
+Merged polygon (poly2, poly1) points: 6
+Point: 3.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 4.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 3.500000e+00, 5.000000e-01, 0.000000e+00
+Point: 4.000000e+00, 1.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 3.000000e+00, 0.000000e+00
+Point: 0.000000e+00, 0.000000e+00, 0.000000e+00
+-----------------------------
+Case: 44 - (0->0, insec=2) Backward Search to Shared Vertex (1->0, insec=0)
+Points of inner and intersect: 1, 2
+Intersection (poly1, poly2) points: 4
+Point: 0.000000e+00, 2.000000e+00, 0.000000e+00
+Point: 0.000000e+00, 5.000000e-01, 0.000000e+00
+Point: 2.000000e+00, 5.000000e-01, 0.000000e+00
+Point: 2.000000e+00, 2.000000e+00, 0.000000e+00
+Points of inner and intersect: 2, 2
+Intersection (poly2, poly1) points: 4
+Point: 2.000000e+00, 5.000000e-01, 0.000000e+00
+Point: 2.000000e+00, 2.000000e+00, 0.000000e+00
+Point: 0.000000e+00, 2.000000e+00, 0.000000e+00
+Point: 0.000000e+00, 5.000000e-01, 0.000000e+00
+Points of inner and intersect: 1, 2
+Merged polygon (poly1, poly2) points: 8
+Point: -1.000000e+00, 5.000000e-01, 0.000000e+00
+Point: 0.000000e+00, 5.000000e-01, 0.000000e+00
+Point: 0.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 2.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 2.000000e+00, 5.000000e-01, 0.000000e+00
+Point: 3.000000e+00, 5.000000e-01, 0.000000e+00
+Point: 2.000000e+00, 2.000000e+00, 0.000000e+00
+Point: -5.000000e-01, 2.500000e+00, 0.000000e+00
+Points of inner and intersect: 2, 2
+Merged polygon (poly2, poly1) points: 8
+Point: 0.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 2.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 2.000000e+00, 5.000000e-01, 0.000000e+00
+Point: 3.000000e+00, 5.000000e-01, 0.000000e+00
+Point: 2.000000e+00, 2.000000e+00, 0.000000e+00
+Point: -5.000000e-01, 2.500000e+00, 0.000000e+00
+Point: -1.000000e+00, 5.000000e-01, 0.000000e+00
+Point: 0.000000e+00, 5.000000e-01, 0.000000e+00
+-----------------------------
+Case: 45 - (0->0, insec=1) Backward Search to Shared Vertex (1->0, insec=0)
+Points of inner and intersect: 1, 2
+Intersection (poly1, poly2) points: 3
+Point: 0.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 0.000000e+00, 2.000000e+00, 0.000000e+00
+Points of inner and intersect: 2, 2
+Intersection (poly2, poly1) points: 3
+Point: 0.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 0.000000e+00, 2.000000e+00, 0.000000e+00
+Points of inner and intersect: 1, 2
+Merged polygon (poly1, poly2) points: 6
+Point: 0.000000e+00, -1.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 2.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 2.000000e+00, 2.000000e+00, 0.000000e+00
+Point: 0.000000e+00, 2.000000e+00, 0.000000e+00
+Point: -1.000000e+00, 1.000000e+00, 0.000000e+00
+Points of inner and intersect: 2, 2
+Merged polygon (poly2, poly1) points: 6
+Point: -1.000000e+00, 1.000000e+00, 0.000000e+00
+Point: 0.000000e+00, -1.000000e+00, 0.000000e+00
+Point: 1.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 2.000000e+00, 0.000000e+00, 0.000000e+00
+Point: 2.000000e+00, 2.000000e+00, 0.000000e+00
+Point: 0.000000e+00, 2.000000e+00, 0.000000e+00
